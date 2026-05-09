@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0f1a0f;
+  --bg-secondary: #152015;
+  --bg-card: #1a2a1a;
+  --bg-card-hover: #1f321f;
+  --bg-elevated: #223022;
+  --border: #2d4a2d;
+  --border-light: #3a5c3a;
+  --text-primary: #e8f0e8;
+  --text-secondary: #9db89d;
+  --text-muted: #5a7a5a;
+  --accent-green: #4ade80;
+  --accent-earth: #d97706;
+  --accent-clay: #ef4444;
+  --accent-gold: #eab308;
+  --accent-blue: #60a5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border bg-[var(--bg-card)] border-[var(--border)] transition-colors duration-200;
+  }
+
+  .card:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--border-light);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm
+           bg-forest-600 text-white hover:bg-forest-500 active:bg-forest-700
+           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm
+           border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--border-light)]
+           hover:text-[var(--text-primary)] transition-all duration-150;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm
+           text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]
+           transition-all duration-150;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)]
+           text-[var(--text-primary)] placeholder-[var(--text-muted)] text-sm
+           focus:outline-none focus:border-forest-500 focus:ring-1 focus:ring-forest-500/30
+           transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-xs font-medium text-[var(--text-muted)] mb-1 uppercase tracking-wide;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green  { @apply bg-forest-900/60 text-forest-400 border border-forest-700/40; }
+  .badge-yellow { @apply bg-savanna-900/60 text-savanna-400 border border-savanna-700/40; }
+  .badge-red    { @apply bg-red-950/60 text-red-400 border border-red-800/40; }
+  .badge-blue   { @apply bg-blue-950/60 text-blue-400 border border-blue-800/40; }
+  .badge-gray   { @apply bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border)]; }
+
+  .stat-card {
+    @apply card p-5 flex flex-col gap-3;
+  }
+
+  .table-row {
+    @apply border-b border-[var(--border)] hover:bg-[var(--bg-elevated)] transition-colors duration-100;
+  }
+
+  .th {
+    @apply px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider;
+  }
+
+  .td {
+    @apply px-4 py-3 text-sm text-[var(--text-secondary)];
+  }
+
+  .skeleton {
+    @apply rounded bg-[var(--bg-elevated)] animate-pulse;
+    background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--bg-card) 50%, var(--bg-elevated) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
